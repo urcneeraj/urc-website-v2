@@ -15,9 +15,9 @@ const slides = [
     cta: "Explore X40",
   },
   {
-    label: "Jammu, India",
-    line1: "X40 at Palm",
-    line2: "Island Mall",
+    label: "Shopping mall demonstration",
+    line1: "X40 in Action",
+    line2: "at the Mall",
     text: "See how the X40 moves through the mall, from the main concourse to the cinema entrance.",
     image: "/field/concourse.jpg",
     alt: "The X40 during a demonstration on the mall concourse",
