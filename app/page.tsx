@@ -24,7 +24,7 @@ export default function Home() {
         <div className="techImage">
           <Image
             src="/field/route.jpg"
-            alt="A URC X40 demonstration in the cinema corridor at Palm Island Mall"
+            alt="A URC X40 demonstration in the cinema corridor at a shopping mall"
             fill
           />
         </div>
@@ -137,7 +137,7 @@ export default function Home() {
             lobbies to factory aisles.
           </p>
           <p>
-            Our recent demonstrations include a run at Palm Island Mall in Jammu
+            Our recent demonstrations include a run at a shopping mall
             and a hotel lobby test with suitcases placed in the cleaning path.
             Our service team supports operators after installation, from routine
             maintenance to replacement parts.
@@ -171,7 +171,7 @@ export default function Home() {
       <section id="news" className="mist block">
         <div className="shell">
           <div className="kicker">News &amp; insights</div>
-          <h2>At Palm Island Mall, Jammu</h2>
+          <h2>X40 in Action at a Shopping Mall</h2>
           <p>
             On 22 December 2026, we demonstrated the X40 at the mall. Select a
             photo to take a closer look.
