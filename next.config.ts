@@ -39,10 +39,7 @@ const nextConfig: NextConfig = {
         "/assets/Gemini_Generated_Image_7seurf7seurf7seu.png",
       ],
       ["/assets/urc_robot_j%26k_V4.pdf", "/contact?topic=investor"],
-      [
-        "/assets/v5.pdf",
-        "https://raw.githubusercontent.com/urcneeraj/urcrobotics.github.io/main/v5.pdf",
-      ],
+      ["/assets/v5.pdf", "/x40/URC-X40-Brochure.pdf"],
       [
         "/assets/x40-unmatched-cleaning-card.png",
         "/assets/Gemini_Generated_Image_7seurf7seurf7seu.png",

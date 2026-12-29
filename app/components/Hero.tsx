@@ -10,7 +10,7 @@ const slides = [
     line2: "floor cleaning",
     text: "The X40 scrubs and recovers water in one pass, keeping commercial floors ready for the next shift.",
     image: hero,
-    alt: "URC X40 with dual brushes and a curved squeegee",
+    alt: "URC X40 autonomous floor scrubber viewed from the front",
     link: "/x40",
     cta: "Explore X40",
   },
@@ -47,7 +47,7 @@ export function Pager({
   return (
     <div className="pager">
       <div className="position">
-        <span>0{index + 1}</span>
+        <span>{String(index + 1).padStart(2, "0")}</span>
         <div className="segments">
           {Array.from({ length: count }, (_, i) => (
             <button
@@ -58,7 +58,7 @@ export function Pager({
             />
           ))}
         </div>
-        <span>0{count}</span>
+        <span>{String(count).padStart(2, "0")}</span>
       </div>
       <div className="arrows">
         {[-1, 1].map((step) => (
@@ -78,6 +78,7 @@ export function Pager({
 export function Watch({ serving = false }: { serving?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const video = useRef<HTMLVideoElement>(null);
+  const [showDemo, setShowDemo] = useState(false);
   const [failed, setFailed] = useState(false);
   const label = serving
     ? "Serving robot animation"
@@ -88,7 +89,8 @@ export function Watch({ serving = false }: { serving?: boolean }) {
         className="watch"
         onClick={() => {
           dialog.current?.showModal();
-          void video.current?.play().catch(() => {});
+          if (serving) void video.current?.play().catch(() => {});
+          else setShowDemo(true);
         }}
       >
         <span>
@@ -105,10 +107,13 @@ export function Watch({ serving = false }: { serving?: boolean }) {
         {serving ? "View animation" : "Watch demo"}
       </button>
       <dialog
-        className="film"
+        className={serving ? "film" : "film youtubeDemo"}
         aria-label={label}
         ref={dialog}
-        onClose={() => video.current?.pause()}
+        onClose={() => {
+          video.current?.pause();
+          setShowDemo(false);
+        }}
         onClick={(e) => {
           if (e.target === dialog.current) dialog.current?.close();
         }}
@@ -121,28 +126,48 @@ export function Watch({ serving = false }: { serving?: boolean }) {
           >
             ×
           </button>
-          <video
-            controls
-            playsInline
-            ref={video}
-            preload="none"
-            aria-label={label}
-            onError={() => setFailed(true)}
-          >
-            <source
-              src={
-                serving
-                  ? "/assets/serving-in-action.mp4"
-                  : "/assets/robot-demo.mov"
-              }
-              type="video/mp4"
-            />
-          </video>
-          {failed && (
-            <p>
-              Playback unavailable.{" "}
-              <a href="https://youtube.com/@urcrobotics">Watch on YouTube</a>
-            </p>
+          {serving ? (
+            <>
+              <video
+                controls
+                playsInline
+                ref={video}
+                preload="none"
+                aria-label={label}
+                onError={() => setFailed(true)}
+              >
+                <source src="/assets/serving-in-action.mp4" type="video/mp4" />
+              </video>
+              {failed && (
+                <p>
+                  Playback unavailable.{" "}
+                  <a href="https://youtube.com/@urcrobotics">
+                    Watch on YouTube
+                  </a>
+                </p>
+              )}
+            </>
+          ) : (
+            <>
+              <div className="videoHead">
+                <a
+                  href="https://youtu.be/8utsnm2Gk3s?si=XEx9jFIuhZxJ3TCD"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Watch on YouTube <Arrow angle={-45} />
+                </a>
+              </div>
+              {showDemo && (
+                <iframe
+                  title={label}
+                  src="https://www.youtube-nocookie.com/embed/8utsnm2Gk3s?autoplay=1&playsinline=1&rel=0"
+                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                  allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin"
+                />
+              )}
+            </>
           )}
         </div>
       </dialog>

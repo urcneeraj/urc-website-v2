@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SocialLinks } from "./components/SocialLinks";
 import Hero from "./components/Hero";
 import Industries from "./components/SuitableForIndustries";
 import MediaShowcase from "./components/MediaShowcase";
@@ -12,6 +13,9 @@ export default function Home() {
   return (
     <main id="main">
       <Hero />
+      <div className="shell">
+        <SocialLinks placement="home" />
+      </div>
       <Metrics />
       <section className="shell block" id="products">
         <div className="kicker">Our robots</div>
@@ -50,8 +54,8 @@ export default function Home() {
       <section className="block shell tech" id="technology">
         <div className="techImage">
           <Image
-            src="/assets/Gemini_Generated_Image_rttfkprttfkprttf.png"
-            alt="Front view of the X40 and its twin scrub brushes"
+            src="/x40/underside.jpg"
+            alt="Underside of the X40 with twin scrub brushes and rear squeegee"
             fill
           />
         </div>
@@ -102,8 +106,8 @@ export default function Home() {
               for your facilities team.
             </p>
             <div className="fileLinks">
-              <a href={brochure}>
-                X40 brochure <small>PDF · 6.1 MB</small>
+              <a href={brochure} download>
+                X40 brochure <small>PDF · 2.2 MB</small>
                 <Arrow angle={90} />
               </a>
               <Link id="investors" href={deck}>

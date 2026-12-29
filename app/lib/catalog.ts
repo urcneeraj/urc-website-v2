@@ -1,28 +1,21 @@
-export const brochure =
-  "https://raw.githubusercontent.com/urcneeraj/urcrobotics.github.io/main/v5.pdf";
+export const brochure = "/x40/URC-X40-Brochure.pdf";
 export const demo = "/contact?topic=demo";
 export const deck = "/contact?topic=investor";
 export const email = "urcrobotics@gmail.com";
-export const hero = "/assets/Gemini_Generated_Image_nr520xnr520xnr52.png";
+export const hero = "/x40/front-angle.jpg";
 export const warehouse = "/assets/Gemini_Generated_Image_7seurf7seurf7seu.png";
-export const studio = "/assets/Gemini_Generated_Image_4wkwsm4wkwsm4wkw.png";
+export const studio = "/x40/rear-angle.jpg";
 export const gallery = [
-  [hero, "X40 scrub deck and rear squeegee"],
-  [studio, "X40 side profile"],
-  ["/assets/Gemini_Generated_Image_33kvc533kvc533kv.png", "X40 front view"],
-  [
-    "/assets/Gemini_Generated_Image_t0u4pvt0u4pvt0u4.png",
-    "X40 operator controls",
-  ],
-  [
-    "/assets/Gemini_Generated_Image_e1q730e1q730e1q7.png",
-    "X40 on a cleaning run",
-  ],
-  [warehouse, "X40 in a warehouse aisle"],
-  [
-    "/assets/Gemini_Generated_Image_unnu4ounnu4ounnu.png",
-    "X40 on a production floor",
-  ],
+  [hero, "X40 front three-quarter view"],
+  ["/x40/front.jpg", "Front sensors and scrub deck"],
+  ["/x40/front-right.jpg", "X40 front and side panels"],
+  ["/x40/side.jpg", "X40 side profile"],
+  ["/x40/rear-side.jpg", "Rear squeegee and recovery hose"],
+  ["/x40/controls.jpg", "Operator display and controls"],
+  ["/x40/top.jpg", "Handle and top panel"],
+  [studio, "Rear three-quarter view"],
+  ["/x40/underside.jpg", "Twin brushes and squeegee from below"],
+  ["/x40/front-low.jpg", "Front bumper and brush assembly"],
 ];
 export const nav = [
   {

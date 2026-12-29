@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Action } from "../components/Brand";
+import { Arrow, Action } from "../components/Brand";
 import { Closing } from "../components/Footer";
 import { Metrics } from "../components/Metrics";
 import { Watch } from "../components/Hero";
@@ -32,12 +32,12 @@ const specs = [
 export default function X40() {
   return (
     <main id="main">
-      <section className="feature detail">
+      <section className="feature detail scene0">
         <Image
           className="backdrop"
           src={hero}
           fill
-          alt="URC X40 scrubber with rear squeegee"
+          alt="URC X40 autonomous scrubber viewed from the front"
           preload
         />
         <div className="shell stage">
@@ -51,9 +51,10 @@ export default function X40() {
               with repeatable cleaning routes and separate water tanks.
             </p>
             <div className="actions">
-              <Action href={brochure} angle={90}>
+              <a className="btn primary" href={brochure} download>
                 Download PDF
-              </Action>
+                <Arrow angle={90} />
+              </a>
               <Watch />
             </div>
           </div>

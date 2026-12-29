@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo, Action, Arrow } from "./Brand";
 import { demo, deck, brochure, email } from "../lib/catalog";
-import { SOCIAL_PROFILES, SocialIcon } from "./SocialLinks";
+import { SocialLinks } from "./SocialLinks";
 export function Closing() {
   return (
     <section className="closing">
@@ -23,22 +23,10 @@ export default function Footer() {
   return (
     <footer id="contact">
       <div className="shell">
+        <SocialLinks placement="footer" />
         <div className="footCols">
           <div>
             <Logo />
-            <div className="social">
-              {SOCIAL_PROFILES.map((s) => (
-                <a
-                  href={s.href}
-                  key={s.label}
-                  aria-label={s.label}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <SocialIcon platform={s.platform} />
-                </a>
-              ))}
-            </div>
           </div>
           <div>
             <h3>Robots</h3>
@@ -49,7 +37,7 @@ export default function Footer() {
           <div>
             <h3>Resources</h3>
             <Link href="/#media-library">Product gallery</Link>
-            <a href={brochure}>
+            <a href={brochure} download>
               X40 brochure <Arrow angle={-45} />
             </a>
             <Link href={deck}>Investor briefing</Link>

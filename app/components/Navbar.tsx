@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
-import { nav, demo } from "../lib/catalog";
+import { SocialLinks } from "./SocialLinks";
+import { nav, demo, brochure } from "../lib/catalog";
 import { Action, Logo, Arrow } from "./Brand";
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -31,6 +32,7 @@ export default function Navbar() {
       <div className="shell bar">
         <Logo />
         <nav aria-label="Main" id="navigation" className={open ? "opened" : ""}>
+          <SocialLinks placement="menu" />
           {nav.map((n) => (
             <div className="navgroup" key={n.label}>
               <Link href={n.href}>
@@ -48,12 +50,19 @@ export default function Navbar() {
               </Link>
               {n.items && (
                 <div className="flyout">
-                  {n.items.map(([label, to]) => (
-                    <Link key={label} href={to}>
-                      {label}
-                      <Arrow angle={-45} />
-                    </Link>
-                  ))}
+                  {n.items.map(([label, to]) =>
+                    to === brochure ? (
+                      <a href={to} download key={label}>
+                        {label}
+                        <Arrow angle={90} />
+                      </a>
+                    ) : (
+                      <Link key={label} href={to}>
+                        {label}
+                        <Arrow angle={-45} />
+                      </Link>
+                    ),
+                  )}
                 </div>
               )}
             </div>
