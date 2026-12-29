@@ -27,7 +27,7 @@ const field = [
   [
     "cinema",
     "At the cinema entrance",
-    "The X40 beside the baggage counter at Palm Island Mall",
+    "The X40 beside the baggage counter at the mall",
     "The demonstration moved from the open concourse to the tiled floor by the cinema’s baggage counter. Here the route runs alongside a curved wall.",
   ],
   [
@@ -113,7 +113,7 @@ function Detail({
           <Image src={src} width={1024} height={768} alt={alt} />
           <div className="popupText">
             <div className="kicker">
-              {accessories ? "X40 accessories" : "Palm Island Mall · Jammu"}
+              {accessories ? "X40 accessories" : "Shopping mall demonstration"}
             </div>
             <h3>{title}</h3>
             {!accessories && (
