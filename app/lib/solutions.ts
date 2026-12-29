@@ -2,34 +2,39 @@ export type Solution = {
   slug: string;
   label: string;
   description: string;
-  imageSrc: string | null;
+  imageSrc: string;
   imageAlt: string;
+  detailSrc: string;
+  detailAlt: string;
   useCases: string[];
 };
 
 export const SOLUTIONS: Solution[] = [
   {
     slug: "manufacturing",
+    detailSrc: "/places/manufacturing-detail.webp",
+    detailAlt: "Workstation on a manufacturing line",
     label: "Manufacturing",
     description:
       "Schedule scrubbing for production aisles and material corridors between shifts.",
-    imageSrc: "/assets/industry-manufacturing.png",
-    imageAlt:
-      "URC autonomous floor scrubber in a modern manufacturing facility with machinery and workers",
+    imageSrc: "/places/manufacturing.webp",
+    imageAlt: "Production machinery beside a factory aisle",
     useCases: [
       "Night-shift floor scrubbing for aisles and lines",
       "Dust/soil removal in high-traffic material corridors",
-      "Consistent cleaning routes for safety compliance",
+      "Repeatable routes around fixed production equipment",
       "Reduced downtime by cleaning around operations",
     ],
   },
   {
     slug: "transportation",
+    detailSrc: "/places/transportation-detail.webp",
+    detailAlt: "Aircraft at an airport gate",
     label: "Transportation",
     description:
       "Autonomous cleaning that fits real schedules in terminals and transit hubs.",
-    imageSrc: "/assets/industry-transportation.png",
-    imageAlt: "URC X40 autonomous floor scrubber in a bright airport terminal",
+    imageSrc: "/places/transportation.webp",
+    imageAlt: "Sunlit windows and polished floors in an airport terminal",
     useCases: [
       "Concourse and corridor cleaning between peaks",
       "Nightly deep-clean loops with repeatable routes",
@@ -39,11 +44,13 @@ export const SOLUTIONS: Solution[] = [
   },
   {
     slug: "retail",
+    detailSrc: "/field/front.jpg",
+    detailAlt: "X40 brush deck during a shopping mall demonstration",
     label: "Retail",
     description:
-      "Keep stores customer-ready—clean floors without slowing shopping flow.",
-    imageSrc: "/assets/industry-retail.png",
-    imageAlt: "URC X40 autonomous floor scrubber in a grocery store aisle",
+      "Plan cleaning around customer traffic, from the entrance to the checkout.",
+    imageSrc: "/places/retail.webp",
+    imageAlt: "Open walkways in a multi-level shopping centre",
     useCases: [
       "Aisle cleaning during low-footfall hours",
       "Entryway and checkout zone scrubbing",
@@ -53,11 +60,13 @@ export const SOLUTIONS: Solution[] = [
   },
   {
     slug: "education",
+    detailSrc: "/places/education-detail.webp",
+    detailAlt: "Lockers along a school corridor",
     label: "Education",
     description:
       "Maintain campus hygiene across long corridors and common areas.",
-    imageSrc: "/assets/industry-education.png",
-    imageAlt: "URC autonomous cleaning robot in an education campus corridor",
+    imageSrc: "/places/education.webp",
+    imageAlt: "Classroom with rows of desks",
     useCases: [
       "Hallways, lobbies, and classroom corridor loops",
       "After-hours cleaning to avoid class disruption",
@@ -67,11 +76,13 @@ export const SOLUTIONS: Solution[] = [
   },
   {
     slug: "healthcare",
+    detailSrc: "/places/healthcare-detail.webp",
+    detailAlt: "Hospital ward with hard flooring",
     label: "Healthcare",
     description:
       "Plan repeat cleaning routes for hospital corridors and waiting areas.",
-    imageSrc: "/assets/industry-healthcare.png",
-    imageAlt: "URC autonomous cleaning robot in a healthcare corridor",
+    imageSrc: "/places/healthcare.webp",
+    imageAlt: "Hospital reception and corridor",
     useCases: [
       "Patient corridor scrubbing during scheduled windows",
       "Floor cleaning near reception and waiting areas",
@@ -81,11 +92,13 @@ export const SOLUTIONS: Solution[] = [
   },
   {
     slug: "hospitality",
+    detailSrc: "/field/lounge.jpg",
+    detailAlt: "X40 on a glossy floor in a lounge",
     label: "Hospitality",
     description:
-      "Operate clean, guest-ready spaces in restaurants, hotels, and lounges.",
-    imageSrc: "/assets/industry-hospitality.png",
-    imageAlt: "URC serving robot in a restaurant",
+      "Scrub hotel lobbies, banquet halls and corridors between busy periods.",
+    imageSrc: "/places/hospitality.webp",
+    imageAlt: "Hotel lobby with lounge chairs",
     useCases: [
       "Dining area and lobby cleaning between rush periods",
       "Nightly cleaning for banquet halls and corridors",
@@ -95,11 +108,13 @@ export const SOLUTIONS: Solution[] = [
   },
   {
     slug: "workspace",
+    detailSrc: "/places/workspace-detail.webp",
+    detailAlt: "Office corridor beside glazed meeting rooms",
     label: "Workspace",
     description:
       "Maintain office floors across open areas, corridors, and shared amenities.",
-    imageSrc: "/assets/industry-workspace.png",
-    imageAlt: "URC autonomous cleaning robot in an office workspace",
+    imageSrc: "/places/workspace.webp",
+    imageAlt: "Office with glass meeting rooms",
     useCases: [
       "Evening cleaning loops for office corridors",
       "Lobby and pantry zone cleaning during low traffic",

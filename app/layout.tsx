@@ -12,11 +12,11 @@ const inter = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.urcrobotics.com"),
   title: {
-    default: "URC Robotics | Autonomous Cleaning & Serving Robots",
+    default: "URC Robotics | X40 Autonomous Floor Scrubber",
     template: "%s | URC Robotics",
   },
   description:
-    "Explore the URC X40 autonomous floor scrubber and serving robots for commercial facilities. Designed and manufactured in India. Request a site demo.",
+    "Explore the URC X40 autonomous floor scrubber for commercial facilities. Designed and manufactured in India. Request a site demo.",
   icons: { icon: "/urc-icon.png", apple: "/urc-icon.png" },
   openGraph: { siteName: "URC Robotics", type: "website", images: [hero] },
 };

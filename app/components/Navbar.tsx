@@ -1,10 +1,27 @@
 "use client";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
 import { SocialLinks } from "./SocialLinks";
 import { nav, demo, brochure } from "../lib/catalog";
 import { Action, Logo, Arrow } from "./Brand";
 export default function Navbar() {
+  const path = usePathname();
+  const firstPath = useRef(path);
+  function goBack(event: React.MouseEvent<HTMLAnchorElement>) {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey)
+      return;
+    const navigation = (
+      window as Window & { navigation?: { canGoBack: boolean } }
+    ).navigation;
+    const internal =
+      firstPath.current !== path ||
+      document.referrer.startsWith(location.origin + "/");
+    if (navigation?.canGoBack ?? (internal && history.length > 1)) {
+      event.preventDefault();
+      history.back();
+    }
+  }
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLButtonElement>(null);
   const bar = useRef<HTMLElement>(null);
@@ -30,7 +47,20 @@ export default function Navbar() {
       }}
     >
       <div className="shell bar">
-        <Logo />
+        <div className="brandGroup">
+          {path !== "/" && (
+            <Link
+              href={path.startsWith("/solutions/") ? "/#industries" : "/"}
+              aria-label="Back"
+              className="backLink"
+              onClick={goBack}
+            >
+              <Arrow angle={180} />
+              <span>Back</span>
+            </Link>
+          )}
+          <Logo />
+        </div>
         <nav aria-label="Main" id="navigation" className={open ? "opened" : ""}>
           <SocialLinks placement="menu" />
           {nav.map((n) => (

@@ -1,13 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SocialLinks } from "./components/SocialLinks";
+import NavigationZone from "./components/NavigationZone";
+import { Details } from "./components/Details";
 import Hero from "./components/Hero";
 import Industries from "./components/SuitableForIndustries";
 import MediaShowcase from "./components/MediaShowcase";
 import { Action, Arrow } from "./components/Brand";
 import { Closing } from "./components/Footer";
 import { Metrics } from "./components/Metrics";
-import { brochure, deck, studio } from "./lib/catalog";
+import { brochure, deck } from "./lib/catalog";
 export const metadata = { alternates: { canonical: "/" } };
 export default function Home() {
   return (
@@ -17,40 +19,45 @@ export default function Home() {
         <SocialLinks placement="home" />
       </div>
       <Metrics />
-      <section className="shell block" id="products">
-        <div className="kicker">Our robots</div>
-        <h2>Cleaning and hospitality</h2>
-        <div className="products">
-          {[
-            ["/x40", studio, "URC X40", "Autonomous floor scrubber"],
-            [
-              "/serving",
-              "/service.webp",
-              "Serving robot",
-              "Indoor tray delivery",
-            ],
-          ].map(([href, src, name, desc]) => (
-            <Link
-              id={href === "/serving" ? "autonomous-serving-robot" : undefined}
-              key={href}
-              href={href}
-              className="product"
+
+      <section className="shell block tech" id="products">
+        <div className="techImage">
+          <Image
+            src="/field/route.jpg"
+            alt="A URC X40 demonstration in the cinema corridor at Palm Island Mall"
+            fill
+          />
+        </div>
+        <div>
+          <div className="kicker">URC X40</div>
+          <h2>One machine for the whole route</h2>
+          <p>
+            The X40 is an autonomous dual-disc floor scrubber. It scrubs and
+            picks up used water in the same pass, so your team can spend more
+            time on edges, stairs and other areas that need hands-on attention.
+          </p>
+          <p>
+            Operators can check the fresh water level through a clear tube and
+            see the machine’s status from its colour-changing light. An onboard
+            charger lets the team recharge between shifts.
+          </p>
+          <div className="actions">
+            <Action href="/x40" variant="ink">
+              Explore the X40
+            </Action>
+            <a
+              className="guide"
+              href="https://youtu.be/togXiYj3QkM"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <Image src={src} alt="" fill />
-              <div>
-                <div>
-                  <h3>{name}</h3>
-                  <p>{desc}</p>
-                </div>
-                <span className="circle">
-                  <Arrow angle={-45} />
-                </span>
-              </div>
-            </Link>
-          ))}
+              Operator walkthrough <Arrow angle={-45} />
+            </a>
+          </div>
         </div>
       </section>
       <Industries />
+      <NavigationZone />
       <section className="block shell tech" id="technology">
         <div className="techImage">
           <Image
@@ -65,8 +72,8 @@ export default function Home() {
           <div className="steps">
             {[
               [
-                "Map the route",
-                "LiDAR scans the surroundings. The robot uses that map to locate itself and plan a path around obstacles.",
+                "Set up the route",
+                "Choose the floor area to clean. The X40 uses its map to follow the route and steer around obstacles.",
               ],
               [
                 "Scrub the floor",
@@ -118,24 +125,69 @@ export default function Home() {
           <MediaShowcase />
         </div>
       </section>
-      <section id="company" className="shell block company">
+
+      <section id="company" className="shell block tech">
         <div>
-          <div className="kicker">URC Robotics</div>
-          <h2>Built in India</h2>
-        </div>
-        <div>
+          <div className="kicker">About URC Robotics</div>
+          <h2>From Jammu to the factory floor</h2>
           <p>
-            We build autonomous robots for the people who run factories, public
-            spaces and restaurants. Our team is based in Jammu, with
-            manufacturing in Gujarat.
+            We build autonomous floor scrubbers in India. Our team is based in
+            Jammu, with manufacturing in Rajkot, Gujarat. We designed the X40
+            for the people who look after large commercial floors, from hotel
+            lobbies to factory aisles.
+          </p>
+          <p>
+            Our recent demonstrations include a run at Palm Island Mall in Jammu
+            and a hotel lobby test with suitcases placed in the cleaning path.
+            Our service team supports operators after installation, from routine
+            maintenance to replacement parts.
           </p>
           <p id="business-model">
-            Talk to us about equipment purchases, rentals, maintenance or a
-            Robotics as a Service agreement for your site.
+            Ask us about purchasing, renting or using the X40 through Robotics
+            as a Service.
           </p>
-          <Action href="/contact" variant="text">
-            Contact our team
-          </Action>
+          <div className="techLinks">
+            <Action href="/contact" variant="text">
+              Talk to our team
+            </Action>
+            <a
+              className="btn text"
+              href="https://youtu.be/FZs-EHwE71E"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Hotel lobby test <Arrow angle={-45} />
+            </a>
+          </div>
+        </div>
+        <div className="techImage">
+          <Image
+            src="/field/team.jpg"
+            alt="A group watching the X40 demonstration beside the mall escalator"
+            fill
+          />
+        </div>
+      </section>
+      <section id="news" className="mist block">
+        <div className="shell">
+          <div className="kicker">News &amp; insights</div>
+          <h2>At Palm Island Mall, Jammu</h2>
+          <p>
+            On 22 December 2026, we demonstrated the X40 at the mall. Select a
+            photo to take a closer look.
+          </p>
+          <Details />
+          <div className="press">
+            <time dateTime="2026-10-16">16 October 2026</time>
+            <a
+              href="https://startuppedia.in/trending/startup-news/jammus-urc-robotics-develops-x40-autonomous-floor-cleaning-robot-with-550-mm-cleaning-width-8-hrs-of-runtime-12682763"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Startup Pedia covers the development of the URC X40{" "}
+              <Arrow angle={-45} />
+            </a>
+          </div>
         </div>
       </section>
       <Closing />

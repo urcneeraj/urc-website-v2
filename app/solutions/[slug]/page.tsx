@@ -19,7 +19,7 @@ export async function generateMetadata({
   const solution = getSolution(slug);
   if (!solution) return { title: "Solutions | URC Robotics" };
   return {
-    title: `Robots for ${solution.label}`,
+    title: `X40 floor cleaning for ${solution.label}`,
     description: solution.description,
     alternates: { canonical: "/solutions/" + slug },
   };
@@ -52,18 +52,16 @@ export default async function SolutionPage({
             <Action href="/x40" variant="ink">
               Explore X40
             </Action>
-            {slug === "hospitality" && (
-              <Action href="/serving" variant="text">
-                Serving robot
-              </Action>
-            )}
+            <Action href="/contact?topic=demo" variant="text">
+              Book a demo
+            </Action>
           </div>
         </div>
         <div className="techImage">
           <Image
-            src={solution.imageSrc!}
+            src={solution.detailSrc}
             fill
-            alt={solution.imageAlt}
+            alt={solution.detailAlt}
             preload
           />
         </div>

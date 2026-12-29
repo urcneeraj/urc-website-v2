@@ -322,25 +322,6 @@ nav {
     ),
     linear-gradient(0deg, #070c14bf, transparent 18%);
 }
-.feature.scene1 {
-  background: #222;
-}
-.feature.scene1 .backdrop {
-  object-fit: contain;
-  width: 68% !important;
-  left: auto !important;
-  object-position: center;
-}
-.scene2 .backdrop {
-  object-position: 0 50%;
-  width: 80% !important;
-  left: auto !important;
-}
-.scene2:after {
-  background:
-    linear-gradient(90deg, #09111a 20%, #09111ad1 36%, transparent 69%),
-    linear-gradient(0deg, #090f18af, transparent 25%);
-}
 .stage {
   position: relative;
   min-height: clamp(580px, 46.5vw, 850px);
@@ -511,7 +492,6 @@ em {
   color: var(--grey);
   letter-spacing: -0.013em;
 }
-.products,
 .industries,
 .tech,
 .company,
@@ -523,16 +503,9 @@ em {
   gap: 7%;
   align-items: center;
 }
-.products,
-.industries,
-.specTable,
-.parts {
+.industries {
   margin-top: 44px;
 }
-.products {
-  gap: 24px;
-}
-.product,
 .techImage,
 .slide,
 .sector {
@@ -542,14 +515,7 @@ em {
   isolation: isolate;
   background: #eaecee;
 }
-.product {
-  aspect-ratio: 1.15;
-  color: white;
-  display: flex;
-  align-items: flex-end;
-  padding: clamp(20px, 2.4vw, 44px);
-}
-.product img,
+
 .techImage img,
 .sector img,
 .slide img {
@@ -557,33 +523,13 @@ em {
   z-index: -2;
   transition: transform 0.7s ease;
 }
-.product:hover img {
-  transform: scale(1.045);
-}
-.product:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, #03080cef, transparent 45%);
-  z-index: -1;
-}
-.product > div {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-}
-.product p,
+
 .sector p,
 .resources p {
   color: #e5e7e9;
   margin-top: 7px;
 }
-.product:hover .circle {
-  background: var(--lime);
-  color: var(--ink);
-  border-color: var(--lime);
-}
+
 .industries {
   grid-template-columns: 32% 1fr;
   gap: 6%;
@@ -801,32 +747,13 @@ dd {
 .report meter {
   width: 100%;
 }
-.parts {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-  margin-bottom: 26px;
-}
-.parts img {
-  width: 100%;
-  object-fit: contain;
-  background: white;
-  mix-blend-mode: multiply;
-}
-.parts figure {
-  background: var(--fog);
-  padding: 18px;
-  border-radius: 14px;
-}
+
 figcaption {
   text-align: center;
   font-weight: 550;
   margin: 12px;
 }
-.turntable {
-  width: 100%;
-  border-radius: 14px;
-}
+
 .solution h1 {
   font-size: clamp(36px, 4.6vw, 84px);
 }
@@ -1083,22 +1010,7 @@ button:disabled {
     gap: 40px;
     padding-block: 54px;
   }
-  .products {
-    gap: 15px;
-  }
-  .product {
-    aspect-ratio: 0.96;
-  }
-  .product .circle {
-    width: 34px;
-    height: 34px;
-  }
-  .product p {
-    font-size: 14px;
-  }
-  .product h3 {
-    font-size: 22px;
-  }
+
   .company,
   .resources,
   .tech,
@@ -1143,12 +1055,7 @@ button:disabled {
   .specTable {
     grid-template-columns: 1fr;
   }
-  .parts img {
-    height: 155px;
-  }
-  .parts {
-    gap: 12px;
-  }
+
   .closing > .shell {
     align-items: flex-start;
     gap: 22px;
@@ -1200,20 +1107,17 @@ button:disabled {
     width: 25px;
   }
   .feature .backdrop,
-  .feature.scene1 .backdrop,
-  .scene2 .backdrop {
+  .feature.scene1 .backdrop {
     width: 100% !important;
     height: min(85vw, 410px) !important;
     inset: auto 0 0 !important;
     object-fit: cover;
     object-position: 84% 50%;
   }
-  .feature.scene1 .backdrop,
-  .scene2 .backdrop {
+  .feature.scene1 .backdrop {
     object-position: 50% 50%;
   }
-  .feature:after,
-  .scene2:after {
+  .feature:after {
     background: linear-gradient(
       0deg,
       #0c1117b3 0,
@@ -1309,18 +1213,9 @@ button:disabled {
   .metrics svg {
     width: 25px;
   }
-  .products,
-  .parts {
-    grid-template-columns: 1fr;
-  }
-  .products,
-  .industries,
-  .specTable,
-  .parts {
+
+  .industries {
     margin-top: 28px;
-  }
-  .product {
-    aspect-ratio: 1.13;
   }
   .sector {
     min-height: 390px;
@@ -1666,4 +1561,352 @@ button:disabled {
 .youtubeDemo .circle {
   top: 8px;
   right: 10px;
+}
+
+.brandGroup,
+.backLink,
+.guide,
+.press,
+.press a,
+.cardTitle,
+.floorMap figcaption {
+  display: flex;
+  align-items: center;
+}
+.brandGroup {
+  gap: 16px;
+}
+.backLink {
+  gap: 5px;
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+}
+.guide {
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 580;
+}
+.guide:hover,
+.backLink:hover,
+.press a:hover {
+  color: #507300;
+}
+.sector img {
+  transition: opacity 0.22s ease;
+}
+.sector img[aria-hidden="true"] {
+  opacity: 0;
+}
+#navigation-zone p {
+  color: #c3cbd4;
+}
+.floorMap {
+  border-radius: 18px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 35%, #214162, #0d1822 72%);
+  border: 1px solid #344457;
+}
+.floorMap svg {
+  width: 100%;
+  height: auto;
+  padding: 5% 2% 1%;
+}
+.floorMap figcaption {
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 4px 4% 16px;
+  text-align: left;
+  font-size: 14px;
+}
+.floorMap span {
+  color: #abbccc;
+  font-weight: 400;
+}
+.mapRoute {
+  stroke-dasharray: 10 6;
+  animation: trace 1s linear 4;
+}
+@keyframes trace {
+  to {
+    stroke-dashoffset: 32;
+  }
+}
+#company .techImage,
+#products .techImage {
+  min-height: 0;
+  aspect-ratio: 1.23;
+  height: auto;
+}
+#company .techImage img {
+  object-position: 50% 43%;
+}
+#products .techImage img {
+  object-position: 43% center;
+}
+.detailCards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(15px, 1.7vw, 30px);
+  margin-top: 36px;
+}
+.detailCard {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.detailCard:hover {
+  box-shadow: 0 10px 28px #0717261a;
+}
+.detailCard img,
+.detailPopup img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.cardTitle {
+  width: 100%;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 590;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+  font-size: clamp(19px, 1.6vw, 28px);
+  padding: 23px 23px 15px;
+}
+.detailCard time,
+.press time,
+.detailPopup time {
+  display: block;
+  font-size: 14px;
+  color: var(--grey);
+}
+.detailCard time {
+  margin-top: auto;
+  padding: 0 23px 23px;
+}
+.press {
+  gap: 28px;
+  border-top: 1px solid #ced4d7;
+  padding-top: 28px;
+  margin-top: 36px;
+}
+.press a {
+  gap: 12px;
+  font-weight: 550;
+  line-height: 1.45;
+}
+.press time {
+  flex-shrink: 0;
+}
+.accessories .detailCard {
+  background: var(--fog);
+}
+.accessories .detailCard img {
+  aspect-ratio: 1.45;
+  padding: 22px;
+  mix-blend-mode: multiply;
+}
+.accessories .cardTitle {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-block: 18px;
+}
+.detailPopup {
+  width: min(92%, 690px);
+  border: none;
+  border-radius: 17px;
+  padding: 0;
+  max-height: 86dvh;
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+.detailPopup::backdrop {
+  background: #030912bf;
+}
+.detailPopup img {
+  max-height: 44dvh;
+  background: var(--fog);
+}
+.accessories .detailPopup img {
+  background: white;
+  padding: 20px;
+  max-height: 34dvh;
+}
+.popupText {
+  padding: clamp(20px, 3vw, 38px);
+}
+.popupText time {
+  margin-top: 8px;
+}
+.popupText p {
+  margin: 14px 0 20px;
+}
+.popupClose {
+  position: sticky;
+  top: 10px;
+  float: right;
+  margin: 10px 10px -54px 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #12171de6;
+  color: white;
+  font-size: 28px;
+  z-index: 2;
+}
+.specLayout {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 3%;
+  align-items: center;
+  margin: 42px 0 25px;
+}
+.specPhoto {
+  overflow: hidden;
+}
+.specLayout img {
+  transform: scale(1.94);
+  width: 100%;
+  height: auto;
+}
+.specLayout .specTable {
+  margin: 0;
+  gap: 0 5%;
+}
+.specLayout .specTable > div {
+  flex-direction: column;
+  gap: 5px;
+  padding-block: 15px;
+}
+.specLayout dt {
+  font-size: 15px;
+  color: var(--ink);
+  font-weight: 620;
+}
+.specLayout dd {
+  font-size: 16px;
+  color: var(--grey);
+  text-align: left;
+  font-weight: 420;
+}
+@media (min-width: 731px) {
+  .feature.scene1 .backdrop {
+    object-fit: cover;
+    width: 71% !important;
+    left: auto !important;
+    object-position: 39% center;
+    mask-image: linear-gradient(90deg, transparent 1%, black 36%);
+  }
+  .feature.scene1 {
+    background: #080f18;
+  }
+  .feature.detail.scene0 .backdrop {
+    right: -4% !important;
+  }
+}
+@media (max-width: 1250px) {
+  .brandGroup {
+    gap: 4px;
+  }
+  .backLink span {
+    display: none;
+  }
+}
+@media (max-width: 990px) {
+  .specLayout {
+    grid-template-columns: 31% 1fr;
+    column-gap: 3%;
+  }
+  .specLayout .specTable {
+    grid-template-columns: 1fr 1fr;
+  }
+  #company .techImage,
+  #products .techImage {
+    aspect-ratio: 16/9;
+  }
+  .floorMap {
+    order: -1;
+  }
+}
+@media (max-width: 730px) {
+  .specLayout,
+  .detailCards {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .specLayout {
+    margin-top: 12px;
+  }
+  .specLayout img {
+    transform: scale(1.55);
+    max-width: 340px;
+    margin: auto;
+  }
+  .specLayout .specTable {
+    grid-template-columns: 1fr;
+  }
+  .specLayout .specTable > div {
+    flex-direction: row;
+    gap: 16px;
+  }
+  .specLayout dd {
+    text-align: right;
+  }
+  .specLayout dt,
+  .specLayout dd {
+    font-size: 14px;
+  }
+  .press {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .floorMap figcaption {
+    font-size: 12px;
+    margin: 6px;
+  }
+  .floorMap span {
+    text-align: right;
+  }
+  .detailCards {
+    margin-top: 25px;
+  }
+  .cardTitle {
+    padding-top: 18px;
+  }
+  .accessories .detailCard img {
+    max-height: 240px;
+  }
+}
+@media (max-width: 380px) {
+  .brandGroup {
+    gap: 0;
+  }
+  .brandGroup .backLink {
+    margin-left: -9px;
+  }
+  .brandGroup:has(.backLink) .logo img {
+    width: 67px;
+  }
+}
+@media (max-width: 730px) {
+  .feature.scene1 .stage {
+    padding-bottom: calc(min(85vw, 410px) + 46px);
+  }
+  .feature.scene1 .backdrop {
+    bottom: 56px !important;
+  }
+  .feature.scene1:after {
+    bottom: 56px;
+  }
+  .scene1 .stage > .pager {
+    bottom: 10px;
+  }
 }

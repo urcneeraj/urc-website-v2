@@ -9,7 +9,6 @@ const FORM_ACCESS_KEY = "63f508b2-ab43-4a2d-bd0a-a3f473b8fbc0";
 import { useSearchParams } from "next/navigation";
 const topics = {
   demo: "X40 demo",
-  serving: "Serving robot demo",
   pricing: "Pricing and rentals",
   support: "Product support",
   investor: "Investor deck and briefing",
@@ -113,7 +112,7 @@ function Form({ initial }: { initial: keyof typeof topics }) {
       <h2>
         {topic === "investor"
           ? "Request the investor deck"
-          : topic === "demo" || topic === "serving"
+          : topic === "demo"
             ? "Book a demo"
             : "Send an enquiry"}
       </h2>

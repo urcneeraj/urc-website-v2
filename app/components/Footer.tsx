@@ -29,13 +29,14 @@ export default function Footer() {
             <Logo />
           </div>
           <div>
-            <h3>Robots</h3>
+            <h3>Floor care</h3>
             <Link href="/x40">URC X40</Link>
-            <Link href="/serving">Serving robot</Link>
+            <Link href="/x40#additional-accessories">Accessories</Link>
             <Link href="/#industries">Industries</Link>
           </div>
           <div>
             <h3>Resources</h3>
+            <Link href="/#news">News &amp; insights</Link>
             <Link href="/#media-library">Product gallery</Link>
             <a href={brochure} download>
               X40 brochure <Arrow angle={-45} />
@@ -51,7 +52,7 @@ export default function Footer() {
         </div>
         <div className="fine">
           <span>© {new Date().getFullYear()} URC Robotics</span>
-          <span>Jammu &amp; Gujarat, India</span>
+          <span>Jammu &amp; Rajkot, India</span>
         </div>
       </div>
     </footer>

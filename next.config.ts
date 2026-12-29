@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     // Preserve legacy links in bookmarked pages and shared product materials.
     return [
-      ["/assets/Serving_bot%20360.avi", "/assets/serving-bot-360-main.mp4"],
+      ["/serving", "/"],
       [
         "/assets/Version_4_2026-Feb-21_02-33-14PM-000_CustomizedView15451423060.png",
         "/assets/Gemini_Generated_Image_t0u4pvt0u4pvt0u4.png",

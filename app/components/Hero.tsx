@@ -2,7 +2,7 @@
 import { useState, useRef } from "react";
 import Image from "next/image";
 import { Action, Arrow } from "./Brand";
-import { hero, warehouse } from "../lib/catalog";
+import { hero } from "../lib/catalog";
 const slides = [
   {
     label: "URC X40",
@@ -15,24 +15,14 @@ const slides = [
     cta: "Explore X40",
   },
   {
-    label: "URC Serving Robot",
-    line1: "Table service",
-    line2: "in motion",
-    text: "Carry multiple trays between the kitchen and the dining room so your team can spend more time with guests.",
-    image: "/service.webp",
-    alt: "URC multi-tray serving robot",
-    link: "/serving",
-    cta: "Explore serving robot",
-  },
-  {
-    label: "Industrial cleaning",
-    line1: "Built for the",
-    line2: "factory floor",
-    text: "Map aisles and schedule repeat cleaning routes around your production shifts.",
-    image: warehouse,
-    alt: "X40 between warehouse racks",
-    link: "/solutions/manufacturing",
-    cta: "Explore manufacturing",
+    label: "Jammu, India",
+    line1: "X40 at Palm",
+    line2: "Island Mall",
+    text: "See how the X40 moves through the mall, from the main concourse to the cinema entrance.",
+    image: "/field/concourse.jpg",
+    alt: "The X40 during a demonstration on the mall concourse",
+    link: "/#news",
+    cta: "See the field photos",
   },
 ];
 export function Pager({
@@ -75,22 +65,25 @@ export function Pager({
     </div>
   );
 }
-export function Watch({ serving = false }: { serving?: boolean }) {
+export function Watch({
+  videoId = "8utsnm2Gk3s",
+  title = "URC X40 floor cleaning demo",
+  button = "Watch demo",
+}: {
+  videoId?: string;
+  title?: string;
+  button?: string;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const video = useRef<HTMLVideoElement>(null);
   const [showDemo, setShowDemo] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const label = serving
-    ? "Serving robot animation"
-    : "URC X40 floor cleaning demo";
+  const label = title;
   return (
     <>
       <button
         className="watch"
         onClick={() => {
           dialog.current?.showModal();
-          if (serving) void video.current?.play().catch(() => {});
-          else setShowDemo(true);
+          setShowDemo(true);
         }}
       >
         <span>
@@ -104,14 +97,13 @@ export function Watch({ serving = false }: { serving?: boolean }) {
             <path d="M3 1 15 8 3 15Z" />
           </svg>
         </span>
-        {serving ? "View animation" : "Watch demo"}
+        {button}
       </button>
       <dialog
-        className={serving ? "film" : "film youtubeDemo"}
+        className="film youtubeDemo"
         aria-label={label}
         ref={dialog}
         onClose={() => {
-          video.current?.pause();
           setShowDemo(false);
         }}
         onClick={(e) => {
@@ -126,48 +118,31 @@ export function Watch({ serving = false }: { serving?: boolean }) {
           >
             ×
           </button>
-          {serving ? (
-            <>
-              <video
-                controls
-                playsInline
-                ref={video}
-                preload="none"
-                aria-label={label}
-                onError={() => setFailed(true)}
-              >
-                <source src="/assets/serving-in-action.mp4" type="video/mp4" />
-              </video>
-              {failed && (
-                <p>
-                  Playback unavailable.{" "}
-                  <a href="https://youtube.com/@urcrobotics">
-                    Watch on YouTube
-                  </a>
-                </p>
-              )}
-            </>
-          ) : (
-            <>
-              <div className="videoHead">
-                <a
-                  href="https://youtu.be/8utsnm2Gk3s?si=XEx9jFIuhZxJ3TCD"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Watch on YouTube <Arrow angle={-45} />
-                </a>
-              </div>
-              {showDemo && (
-                <iframe
-                  title={label}
-                  src="https://www.youtube-nocookie.com/embed/8utsnm2Gk3s?autoplay=1&playsinline=1&rel=0"
-                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                  allowFullScreen
-                  referrerPolicy="strict-origin-when-cross-origin"
-                />
-              )}
-            </>
+          <div className="videoHead">
+            <a
+              href={
+                videoId === "8utsnm2Gk3s"
+                  ? "https://youtu.be/8utsnm2Gk3s?si=XEx9jFIuhZxJ3TCD"
+                  : "https://youtu.be/" + videoId
+              }
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Watch on YouTube <Arrow angle={-45} />
+            </a>
+          </div>
+          {showDemo && (
+            <iframe
+              title={label}
+              src={
+                "https://www.youtube-nocookie.com/embed/" +
+                videoId +
+                "?autoplay=1&playsinline=1&rel=0"
+              }
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
           )}
         </div>
       </dialog>
@@ -180,7 +155,7 @@ export default function Hero() {
   return (
     <section
       className={"feature scene" + index}
-      aria-label="Featured robots"
+      aria-label="X40 highlights"
       aria-roledescription="carousel"
     >
       <Image
@@ -204,7 +179,7 @@ export default function Hero() {
           <p>{slide.text}</p>
           <div className="actions">
             <Action href={slide.link}>{slide.cta}</Action>
-            <Watch serving={index === 1} />
+            <Watch />
           </div>
         </div>
         <Pager count={slides.length} index={index} change={setIndex} />

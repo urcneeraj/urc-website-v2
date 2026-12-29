@@ -24,8 +24,18 @@ export default function Industries() {
               </button>
             ))}
           </div>
-          <div className="sector" aria-live="polite" key={current.slug}>
-            <Image src={current.imageSrc!} alt={current.imageAlt} fill />
+          <div className="sector" aria-live="polite">
+            {SOLUTIONS.map((s, i) => (
+              <Image
+                key={s.slug}
+                src={s.imageSrc}
+                alt={s.imageAlt}
+                aria-hidden={i !== selected}
+                fill
+                loading="lazy"
+                fetchPriority={selected === i ? "auto" : "low"}
+              />
+            ))}
             <div>
               <h3>{current.label}</h3>
               <p>{current.description}</p>

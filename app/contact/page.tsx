@@ -24,7 +24,7 @@ export default function Contact() {
             <span>Phone</span>
             <a href="tel:+916005173806">+91 60051 73806</a>
             <span>Headquarters</span>Jammu, India<span>Manufacturing</span>
-            Gujarat, India
+            Rajkot, Gujarat, India
           </div>
         </div>
         <Suspense fallback={<p>Loading enquiry form…</p>}>
