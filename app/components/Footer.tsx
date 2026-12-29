@@ -1,71 +1,70 @@
-import { SocialLinks } from "./SocialLinks";
-import { SITE_LOGO_SRC } from "../lib/brand";
-
-export default function Footer() {
+import Link from "next/link";
+import { Logo, Action, Arrow } from "./Brand";
+import { demo, deck, brochure, email } from "../lib/catalog";
+import { SOCIAL_PROFILES, SocialIcon } from "./SocialLinks";
+export function Closing() {
   return (
-    <footer id="contact" className="bg-midnight pt-[70px] pb-9">
-      <div className="max-w-[1180px] mx-auto px-6">
-        <div className="flex flex-col md:flex-row gap-[42px] items-start justify-between">
-
-          {/* Brand */}
-          <div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={SITE_LOGO_SRC}
-              alt="URC Robotics"
-              className="h-[46px] w-auto mb-3.5 brightness-0 invert"
-            />
-            {/* Primary copy — slate-100 for strong contrast against midnight */}
-            <p className="m-0 text-slate-100 font-semibold">
-              Innovating the Future of Automation.
-            </p>
-          </div>
-
-          {/* Contact */}
-          <div className="w-full md:w-[560px]">
-            <h4 className="m-0 mb-2.5 text-slate-100 text-[1.05rem] font-bold">Contact Us</h4>
-            <div className="border border-white/15 bg-white/[0.05] p-5 md:p-7 lg:p-8 shadow-[0_16px_42px_rgba(2,6,23,0.3)]">
-              <p className="my-2 text-base">
-                <strong className="font-semibold" style={{ color: "#e2e8f0" }}>Email: </strong>
-                <a
-                  href="mailto:urcrobotics@gmail.com"
-                  className="underline underline-offset-[3px] hover:text-accent transition-colors"
-                  style={{ color: "#e2e8f0" }}
-                >
-                  urcrobotics@gmail.com
-                </a>
-              </p>
-
-              <p className="my-2 text-base">
-                <strong className="font-semibold" style={{ color: "#e2e8f0" }}>Phone: </strong>
-                <a
-                  href="tel:+916005173806"
-                  className="underline underline-offset-[3px] hover:text-accent transition-colors"
-                  style={{ color: "#e2e8f0" }}
-                >
-                  +91 6005173806
-                </a>
-              </p>
-
-              <p className="my-2 text-slate-100 text-base">
-                <strong className="text-slate-100 font-semibold">HQ:</strong> Jammu, India
-                &nbsp;|&nbsp;
-                <strong className="text-slate-100 font-semibold">Mfg:</strong> Gujarat, India
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-[38px] pt-[18px] border-t border-white/[0.12]">
-          {/* Sub-text copyright */}
-          <p className="m-0 text-slate-400 text-sm">
-            © 2026 URC Robotics. All rights reserved.
+    <section className="closing">
+      <div className="shell">
+        <div>
+          <h2>See it at your site.</h2>
+          <p>
+            Talk to our team about your floor plan, shifts and daily routes.
           </p>
         </div>
-
-        <nav aria-label="URC Robotics social links" className="mt-5">
-          <SocialLinks tone="dark" />
-        </nav>
+        <Action href={demo} variant="ink" angle={-45}>
+          Book a demo
+        </Action>
+      </div>
+    </section>
+  );
+}
+export default function Footer() {
+  return (
+    <footer id="contact">
+      <div className="shell">
+        <div className="footCols">
+          <div>
+            <Logo />
+            <div className="social">
+              {SOCIAL_PROFILES.map((s) => (
+                <a
+                  href={s.href}
+                  key={s.label}
+                  aria-label={s.label}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <SocialIcon platform={s.platform} />
+                </a>
+              ))}
+            </div>
+          </div>
+          <div>
+            <h3>Robots</h3>
+            <Link href="/x40">URC X40</Link>
+            <Link href="/serving">Serving robot</Link>
+            <Link href="/#industries">Industries</Link>
+          </div>
+          <div>
+            <h3>Resources</h3>
+            <Link href="/#media-library">Product gallery</Link>
+            <a href={brochure}>
+              X40 brochure <Arrow angle={-45} />
+            </a>
+            <Link href={deck}>Investor briefing</Link>
+          </div>
+          <div>
+            <h3>Get in touch</h3>
+            <a href={"mailto:" + email}>{email}</a>
+            <a href="tel:+916005173806">+91 60051 73806</a>
+            <Link href="/contact?topic=support">Product support</Link>
+          </div>
+        </div>
+        <div className="fine">
+          <span>© {new Date().getFullYear()} URC Robotics</span>
+          <span>Jammu &amp; Gujarat, India</span>
+        </div>
       </div>
     </footer>
   );

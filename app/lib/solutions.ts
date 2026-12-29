@@ -11,9 +11,11 @@ export const SOLUTIONS: Solution[] = [
   {
     slug: "manufacturing",
     label: "Manufacturing",
-    description: "Keep production floors safe and audit-ready without interrupting throughput.",
+    description:
+      "Schedule scrubbing for production aisles and material corridors between shifts.",
     imageSrc: "/assets/industry-manufacturing.png",
-    imageAlt: "URC autonomous floor scrubber in a modern manufacturing facility with machinery and workers",
+    imageAlt:
+      "URC autonomous floor scrubber in a modern manufacturing facility with machinery and workers",
     useCases: [
       "Night-shift floor scrubbing for aisles and lines",
       "Dust/soil removal in high-traffic material corridors",
@@ -24,7 +26,8 @@ export const SOLUTIONS: Solution[] = [
   {
     slug: "transportation",
     label: "Transportation",
-    description: "Autonomous cleaning that fits real schedules in terminals and transit hubs.",
+    description:
+      "Autonomous cleaning that fits real schedules in terminals and transit hubs.",
     imageSrc: "/assets/industry-transportation.png",
     imageAlt: "URC X40 autonomous floor scrubber in a bright airport terminal",
     useCases: [
@@ -37,7 +40,8 @@ export const SOLUTIONS: Solution[] = [
   {
     slug: "retail",
     label: "Retail",
-    description: "Keep stores customer-ready—clean floors without slowing shopping flow.",
+    description:
+      "Keep stores customer-ready—clean floors without slowing shopping flow.",
     imageSrc: "/assets/industry-retail.png",
     imageAlt: "URC X40 autonomous floor scrubber in a grocery store aisle",
     useCases: [
@@ -50,7 +54,8 @@ export const SOLUTIONS: Solution[] = [
   {
     slug: "education",
     label: "Education",
-    description: "Maintain campus hygiene across long corridors and common areas.",
+    description:
+      "Maintain campus hygiene across long corridors and common areas.",
     imageSrc: "/assets/industry-education.png",
     imageAlt: "URC autonomous cleaning robot in an education campus corridor",
     useCases: [
@@ -63,12 +68,13 @@ export const SOLUTIONS: Solution[] = [
   {
     slug: "healthcare",
     label: "Healthcare",
-    description: "Quiet, consistent cleaning for clinical corridors and patient-facing zones.",
+    description:
+      "Plan repeat cleaning routes for hospital corridors and waiting areas.",
     imageSrc: "/assets/industry-healthcare.png",
     imageAlt: "URC autonomous cleaning robot in a healthcare corridor",
     useCases: [
       "Patient corridor scrubbing during scheduled windows",
-      "High-touch zones near reception and waiting areas",
+      "Floor cleaning near reception and waiting areas",
       "Repeatable cleaning routes for SOP alignment",
       "Minimize slip risk with consistent floor finish",
     ],
@@ -76,9 +82,10 @@ export const SOLUTIONS: Solution[] = [
   {
     slug: "hospitality",
     label: "Hospitality",
-    description: "Operate clean, guest-ready spaces in restaurants, hotels, and lounges.",
+    description:
+      "Operate clean, guest-ready spaces in restaurants, hotels, and lounges.",
     imageSrc: "/assets/industry-hospitality.png",
-    imageAlt: "URC autonomous cleaning robot in a hospitality space",
+    imageAlt: "URC serving robot in a restaurant",
     useCases: [
       "Dining area and lobby cleaning between rush periods",
       "Nightly cleaning for banquet halls and corridors",
@@ -89,7 +96,8 @@ export const SOLUTIONS: Solution[] = [
   {
     slug: "workspace",
     label: "Workspace",
-    description: "Maintain office floors across open areas, corridors, and shared amenities.",
+    description:
+      "Maintain office floors across open areas, corridors, and shared amenities.",
     imageSrc: "/assets/industry-workspace.png",
     imageAlt: "URC autonomous cleaning robot in an office workspace",
     useCases: [

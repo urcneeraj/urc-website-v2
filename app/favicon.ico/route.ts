@@ -2,6 +2,6 @@
 export function GET() {
   return new Response(null, {
     status: 308,
-    headers: { Location: "/assets/urc-brand-logo.png" },
+    headers: { Location: "/urc-icon.png" },
   });
 }

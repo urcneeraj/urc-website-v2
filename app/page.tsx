@@ -1,90 +1,140 @@
-"use client";
-
-import { useLayoutEffect, useState } from "react";
-import dynamic from "next/dynamic";
-import { motion } from "framer-motion";
+import Image from "next/image";
+import Link from "next/link";
 import Hero from "./components/Hero";
-import X40HotspotShowcase from "./components/X40HotspotShowcase";
-import SuitableForIndustries from "./components/SuitableForIndustries";
-import OpeningSplash from "./components/OpeningSplash";
-import ScrollToTopButton from "./components/ScrollToTopButton";
-
-function sectionSkeleton() {
-  return <div className="min-h-[28vh] w-full bg-[#07182A]/80" aria-hidden />;
-}
-
-const Products = dynamic(() => import("./components/Products"), { loading: sectionSkeleton });
-const Features = dynamic(() => import("./components/Features"), { loading: sectionSkeleton });
-const AnalyticsSection = dynamic(() => import("./components/AnalyticsSection"), { loading: sectionSkeleton });
-const MediaShowcase = dynamic(() => import("./components/MediaShowcase"), { loading: sectionSkeleton });
-const SpecsSnapshot = dynamic(() => import("./components/SpecsSnapshot"), { loading: sectionSkeleton });
-const InvestorSection = dynamic(() => import("./components/InvestorSection"), { loading: sectionSkeleton });
-const ProblemSection = dynamic(() => import("./components/ProblemSection"), { loading: sectionSkeleton });
-const BusinessModel = dynamic(() => import("./components/BusinessModel"), { loading: sectionSkeleton });
-const Traction = dynamic(() => import("./components/Traction"), { loading: sectionSkeleton });
-const ServingRobotSection = dynamic(() => import("./components/ServingRobotSection"), {
-  loading: sectionSkeleton,
-});
-const VideoSection = dynamic(() => import("./components/VideoSection"), { loading: sectionSkeleton });
-const Footer = dynamic(() => import("./components/Footer"));
-
-/** Below-the-fold sections are code-split so first paint ships less JS. */
+import Industries from "./components/SuitableForIndustries";
+import MediaShowcase from "./components/MediaShowcase";
+import { Action, Arrow } from "./components/Brand";
+import { Closing } from "./components/Footer";
+import { Metrics } from "./components/Metrics";
+import { brochure, deck, studio } from "./lib/catalog";
+export const metadata = { alternates: { canonical: "/" } };
 export default function Home() {
-  const [showSplash, setShowSplash] = useState(true);
-
-  useLayoutEffect(() => {
-    if (typeof window === "undefined") return;
-    const params = new URLSearchParams(window.location.search);
-    const skipUrl = params.get("skipSplash") === "1";
-    let skipStorage = false;
-    try {
-      skipStorage = sessionStorage.getItem("urc_skip_splash") === "1";
-    } catch {
-      /* ignore */
-    }
-    if (skipUrl || skipStorage) {
-      try {
-        sessionStorage.removeItem("urc_skip_splash");
-      } catch {
-        /* ignore */
-      }
-      queueMicrotask(() => {
-        setShowSplash(false);
-        if (skipUrl) window.history.replaceState({}, "", "/");
-      });
-      return;
-    }
-    const id = window.setTimeout(() => setShowSplash(false), 700);
-    return () => window.clearTimeout(id);
-  }, []);
-
   return (
-    <>
-      {showSplash ? <OpeningSplash /> : null}
-      <motion.main
-        className="min-h-screen overflow-x-clip transition-colors duration-700 ease-out"
-        style={{ backgroundColor: "#07182A" }}
-        initial={{ opacity: 1, y: 0 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.2, ease: "easeOut" }}
-      >
-        <Hero />
-        <X40HotspotShowcase />
-        <SuitableForIndustries />
-        <Products />
-        <Features />
-        <AnalyticsSection />
-        <MediaShowcase />
-        <SpecsSnapshot />
-        <InvestorSection />
-        <ProblemSection />
-        <BusinessModel />
-        <Traction />
-        <ServingRobotSection />
-        <VideoSection />
-      </motion.main>
-      <ScrollToTopButton />
-      <Footer />
-    </>
+    <main id="main">
+      <Hero />
+      <Metrics />
+      <section className="shell block" id="products">
+        <div className="kicker">Our robots</div>
+        <h2>Cleaning and hospitality</h2>
+        <div className="products">
+          {[
+            ["/x40", studio, "URC X40", "Autonomous floor scrubber"],
+            [
+              "/serving",
+              "/service.webp",
+              "Serving robot",
+              "Indoor tray delivery",
+            ],
+          ].map(([href, src, name, desc]) => (
+            <Link
+              id={href === "/serving" ? "autonomous-serving-robot" : undefined}
+              key={href}
+              href={href}
+              className="product"
+            >
+              <Image src={src} alt="" fill />
+              <div>
+                <div>
+                  <h3>{name}</h3>
+                  <p>{desc}</p>
+                </div>
+                <span className="circle">
+                  <Arrow angle={-45} />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+      <Industries />
+      <section className="block shell tech" id="technology">
+        <div className="techImage">
+          <Image
+            src="/assets/Gemini_Generated_Image_rttfkprttfkprttf.png"
+            alt="Front view of the X40 and its twin scrub brushes"
+            fill
+          />
+        </div>
+        <div>
+          <div className="kicker">X40 technology</div>
+          <h2>One cleaning pass</h2>
+          <div className="steps">
+            {[
+              [
+                "Map the route",
+                "LiDAR scans the surroundings. The robot uses that map to locate itself and plan a path around obstacles.",
+              ],
+              [
+                "Scrub the floor",
+                "Two brushes spin at 200 rpm to loosen dirt across a 550 mm cleaning path.",
+              ],
+              [
+                "Recover the water",
+                "An 800 mm squeegee and a 500 W suction motor draw used water into a separate 45 L tank.",
+              ],
+            ].map(([title, body], i) => (
+              <div key={title}>
+                <span>0{i + 1}</span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="techLinks">
+            <Action href="/x40#specifications" variant="text">
+              All X40 specifications
+            </Action>
+            <Action href="/x40#dashboard" variant="text">
+              Sample cycle report
+            </Action>
+          </div>
+        </div>
+      </section>
+      <section className="night block" id="media-library">
+        <div className="shell resources" id="media">
+          <div>
+            <div className="kicker">Resources</div>
+            <h2>Explore the X40</h2>
+            <p>
+              See the scrubber from every angle or download the product brochure
+              for your facilities team.
+            </p>
+            <div className="fileLinks">
+              <a href={brochure}>
+                X40 brochure <small>PDF · 6.1 MB</small>
+                <Arrow angle={90} />
+              </a>
+              <Link id="investors" href={deck}>
+                Request the investor deck <Arrow angle={-45} />
+              </Link>
+            </div>
+          </div>
+          <MediaShowcase />
+        </div>
+      </section>
+      <section id="company" className="shell block company">
+        <div>
+          <div className="kicker">URC Robotics</div>
+          <h2>Built in India</h2>
+        </div>
+        <div>
+          <p>
+            We build autonomous robots for the people who run factories, public
+            spaces and restaurants. Our team is based in Jammu, with
+            manufacturing in Gujarat.
+          </p>
+          <p id="business-model">
+            Talk to us about equipment purchases, rentals, maintenance or a
+            Robotics as a Service agreement for your site.
+          </p>
+          <Action href="/contact" variant="text">
+            Contact our team
+          </Action>
+        </div>
+      </section>
+      <Closing />
+    </main>
   );
 }
