@@ -114,7 +114,7 @@ export default function Home() {
             </p>
             <div className="fileLinks">
               <a href={brochure} download>
-                X40 brochure <small>PDF · 2.2 MB</small>
+                X40 brochure <small>PDF · 2.5 MB</small>
                 <Arrow angle={90} />
               </a>
               <Link id="investors" href={deck}>
